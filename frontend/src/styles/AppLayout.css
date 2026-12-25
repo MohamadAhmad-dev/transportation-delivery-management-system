@@ -1,0 +1,24 @@
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-body {
+  display: flex;
+  
+  flex: 1;
+  /* Forces .app-body to stretch downward and fill all remaining
+  vertical height down to the bottom of the screen.  */
+}
+
+.app-content {
+  flex: 1;
+
+  min-width: 0;
+  /* prevents wide elements like tables or charts inside <Outlet /> 
+  from breaking the layout and pushing off-screen. */
+  
+  padding: 30px;
+  background-color: #f1f5f9;
+}

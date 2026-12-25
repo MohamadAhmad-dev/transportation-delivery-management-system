@@ -1,0 +1,45 @@
+.sidebar {
+  width: 230px;
+  min-width: 230px;
+  
+  min-height: calc(100vh - 65px);
+/* total height minus navbar height */
+
+  background-color: #1e293b;
+  padding: 25px 15px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-link {
+  display: block;
+  /* 
+  An inline link is only as wide as its text. Setting display: block
+    forces it to fill the full width of the sidebar, letting users click anywhere on the row—not just directly on the letters.*/
+
+  padding: 12px 15px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 15px;
+  border-radius: 6px;
+
+  transition: background-color 0.2s, color 2s;
+  /*• transition: Tells the browser to animate style changes instead of applying them immediately.
+    • background-color 0.2s: Smoothly fades the background color in 0.2 seconds (200 milliseconds)—for example, when hovering over the sidebar link or when it gets the active class.
+    • color 0.2s: Smoothly fades the text color in 0.2 seconds at the same time.
+ */
+}
+
+.sidebar-link:hover {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+.sidebar-link.active {
+  background-color: #2563eb;
+  color: #ffffff;
+}
