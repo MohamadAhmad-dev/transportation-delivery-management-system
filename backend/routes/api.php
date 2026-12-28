@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\AuthController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+// Registration route(/register: The API endpoint)
+// Because this is inside routes/api.php, Laravel automatically adds the /api prefix.
+Route::post('/register', [AuthController::class, 'register']);
