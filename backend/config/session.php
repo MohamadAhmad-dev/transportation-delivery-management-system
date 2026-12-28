@@ -19,7 +19,8 @@ return [
     */
 
     'driver' => env('SESSION_DRIVER', 'database'),
-
+    //Stores login sessions in MySQL.
+    
     /*
     |--------------------------------------------------------------------------
     | Session Lifetime
@@ -157,6 +158,7 @@ return [
     */
 
     'domain' => env('SESSION_DOMAIN'),
+    //Lets Laravel use its default cookie domain behavior.
 
     /*
     |--------------------------------------------------------------------------
@@ -200,6 +202,7 @@ return [
     */
 
     'same_site' => env('SESSION_SAME_SITE', 'lax'),
+    //Allows cookies in normal same-site navigation and requests.
 
     /*
     |--------------------------------------------------------------------------
