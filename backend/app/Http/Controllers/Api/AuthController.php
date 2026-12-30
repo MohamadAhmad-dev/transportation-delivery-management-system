@@ -69,4 +69,23 @@ class AuthController extends Controller
             'user' => $user,
         ]);
     }
+
+
+public function logout(Request $request)
+{
+    // Log out the authenticated user who is currently authenticated through the default browser session (web) guard.
+    Auth::guard('web')->logout();
+
+    // Invalidate the current session.
+    $request->session()->invalidate();
+
+    // Regenerate the CSRF token.
+    $request->session()->regenerateToken();
+
+    // Return a success response.
+    return response()->json([
+        'message' => 'Logout successful.',
+    ]);
+}
+
 }
