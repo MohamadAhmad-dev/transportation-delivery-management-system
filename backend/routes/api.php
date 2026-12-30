@@ -17,6 +17,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 // Get the authenticated user
 // This endpoint will be useful when React refreshes the page and needs to determine whether the user is still logged in.
+// A Laravel endpoint is a specific URL path combined with an HTTP method (like GET or POST) where your Laravel application receives requests from a client (such as a React app or mobile app) and sends back a response, usually in JSON format.
 Route::get('/user', function (Request $request) {
     return response()->json([
         'user' => $request->user(),
