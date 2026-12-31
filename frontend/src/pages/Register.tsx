@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
+import { useNavigate } from 'react-router';
 
 const Register = () => {
     const { register } = useAuth(); // Accessing authentication, This gets the registration function from our AuthContext
@@ -14,6 +15,7 @@ const Register = () => {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
+    const navigate = useNavigate(); // gives us a function to navigate between routes.
     // Handling form submission
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -29,7 +31,7 @@ const Register = () => {
                 passwordConfirmation,
             );
 
-            alert('Registration successful!');
+            navigate('/dashboard');
         } catch (error) {
             if (axios.isAxiosError(error)) { // Check whether it's an Axios error
                 const validationErrors = error.response?.data?.errors; // Get Laravel's validation errors.?:access the next property only if the previous value isn't null or undefined.

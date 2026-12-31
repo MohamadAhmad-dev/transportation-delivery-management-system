@@ -8,6 +8,8 @@ import Deliveries from './pages/Deliveries'
 import NotFound from './pages/NotFound'
 import Register from './pages/Register'
 import AppLayout from './layouts/AppLayout'
+import ProtectedRoute from './components/ProtectedRoute';
+import Login from './pages/Login';
 
 function App() {
 
@@ -17,13 +19,17 @@ function App() {
       {/* public route: */}
       <Route path='/' element={<Home />} />
       <Route path='/register' element={<Register />} />
+      <Route path='/login' element={<Login />} />
       
       {/* routes sharing the same layout: */}
-      <Route element={<AppLayout />}>
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/drivers" element={<Drivers />} />
-        <Route path="/vehicles" element={<Vehicles />} />
-        <Route path="/deliveries" element={<Deliveries />} />
+      {/* ProtectedRoute: Checks whether the user is authenticated. */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/drivers" element={<Drivers />} />
+          <Route path="/vehicles" element={<Vehicles />} />
+          <Route path="/deliveries" element={<Deliveries />} />
+        </Route>
       </Route>
 
       {/* notFound page route: */}
