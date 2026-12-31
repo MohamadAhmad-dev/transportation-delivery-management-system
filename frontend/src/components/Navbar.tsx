@@ -21,7 +21,10 @@ function Navbar(){
             <Link to="/dashboard" className="navbar-brand">Transportation & Delivery Management System</Link>
 
             <div className="navbar-right">
-                <span className="navbar-label">{user?.name}</span> {/* safely checks if user exists before reading .name */}
+                <div className="navbar-user">
+                    <span className="navbar-name">{user?.name}</span> {/* safely checks if user exists before reading .name */}
+                    <span className="navbar-role">{user?.role}</span>
+                </div>
                 <button onClick={handleLogout}>
                     Logout
                 </button>

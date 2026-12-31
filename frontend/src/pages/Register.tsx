@@ -2,6 +2,8 @@ import { useState, type FormEvent } from 'react';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
 import { useNavigate } from 'react-router';
+import '../styles/Auth.css';
+import { Link } from 'react-router';
 
 const Register = () => {
     const { register } = useAuth(); // Accessing authentication, This gets the registration function from our AuthContext
@@ -54,62 +56,68 @@ const Register = () => {
     };
 
     return (
-        <div className="auth-container">
-            <h1>Create an Account</h1>
+        <div className="auth-page">
+            <div className="auth-container">
+                <h1>Create an Account</h1>
 
-            <form onSubmit={handleSubmit}>
-                <div>
-                    <label htmlFor="name">Full Name</label>
-                    <input
-                        id="name"
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        required
-                    />
-                </div>
+                <form onSubmit={handleSubmit}>
+                    <div>
+                        <label htmlFor="name">Full Name</label>
+                        <input
+                            id="name"
+                            type="text"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                <div>
-                    <label htmlFor="email">Email</label>
-                    <input
-                        id="email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                    />
-                </div>
+                    <div>
+                        <label htmlFor="email">Email</label>
+                        <input
+                            id="email"
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                <div>
-                    <label htmlFor="password">Password</label>
-                    <input
-                        id="password"
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                    />
-                </div>
+                    <div>
+                        <label htmlFor="password">Password</label>
+                        <input
+                            id="password"
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                <div>
-                    <label htmlFor="passwordConfirmation">
-                        Confirm Password
-                    </label>
-                    <input
-                        id="passwordConfirmation"
-                        type="password"
-                        value={passwordConfirmation}
-                        onChange={(e) => setPasswordConfirmation(e.target.value)}
-                        required
-                    />
-                </div>
+                    <div>
+                        <label htmlFor="passwordConfirmation">
+                            Confirm Password
+                        </label>
+                        <input
+                            id="passwordConfirmation"
+                            type="password"
+                            value={passwordConfirmation}
+                            onChange={(e) => setPasswordConfirmation(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                {error && <p className="error-message">{error}</p>}
+                    {error && <p className="error-message">{error}</p>}
 
-                <button type="submit" disabled={loading}>
-                    {loading ? 'Creating Account...' : 'Register'}
-                </button>
-            </form>
+                    <button type="submit" disabled={loading}>
+                        {loading ? 'Creating Account...' : 'Register'}
+                    </button>
+                </form>
+
+                <p className="auth-link">
+                    Already have an account? <Link to="/login">Login</Link>
+                </p>
+            </div>
         </div>
     );
 };

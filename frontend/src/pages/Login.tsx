@@ -2,6 +2,8 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
+import '../styles/Auth.css';
+import { Link } from 'react-router';
 
 const Login = () => {
     const { login } = useAuth(); // authentication context.
@@ -47,38 +49,44 @@ const Login = () => {
     };
 
     return (
-        <div className="auth-container">
-            <h1>Welcome Back</h1>
+        <div className="auth-page">
+            <div className="auth-container">
+                <h1>Welcome Back</h1>
 
-            <form onSubmit={handleSubmit}>
-                <div>
-                    <label htmlFor="email">Email</label>
-                    <input
-                        id="email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                    />
-                </div>
+                <form onSubmit={handleSubmit}>
+                    <div>
+                        <label htmlFor="email">Email</label>
+                        <input
+                            id="email"
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                <div>
-                    <label htmlFor="password">Password</label>
-                    <input
-                        id="password"
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                    />
-                </div>
+                    <div>
+                        <label htmlFor="password">Password</label>
+                        <input
+                            id="password"
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                    </div>
 
-                {error && <p className="error-message">{error}</p>}
+                    {error && <p className="error-message">{error}</p>}
 
-                <button type="submit" disabled={loading}>
-                    {loading ? 'Logging In...' : 'Login'}
-                </button>
-            </form>
+                    <button type="submit" disabled={loading}>
+                        {loading ? 'Logging In...' : 'Login'}
+                    </button>
+                </form>
+
+                <p className="auth-link">
+                    Don't have an account? <Link to="/register">Register</Link>
+                </p>
+            </div>
         </div>
     );
 };
